@@ -9,9 +9,9 @@ void SendPacket(sockpp::stream_socket& sock, const std::string& data) {
 
     uint32_t size = static_cast<uint32_t>(data.size());
     uint32_t netSize = htonl(size);
-//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    auto res = sock.write_n(&netSize, sizeof(netSize)); //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+    auto res = sock.write_n(&netSize, sizeof(netSize));
+
     if (res < 0 || res != sizeof(netSize)) {
         throw std::runtime_error("Ошибка отправки размера");
     }
@@ -26,9 +26,9 @@ void SendPacket(sockpp::stream_socket& sock, const std::string& data) {
 std::string ReceivePacket(sockpp::stream_socket& sock) {
 
     uint32_t netSize = 0;
-//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
     auto res = sock.read_n(&netSize, sizeof(netSize));
-//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
     if (res < 0 || res != sizeof(netSize)) {
         throw std::runtime_error("Ошибка получения размера");
     }

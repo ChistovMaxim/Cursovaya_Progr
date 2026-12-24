@@ -39,7 +39,7 @@ std::string ProcessRequest(const std::string& request) {
         std::istringstream inp(request.substr(1));
 
         Image image = ReadPPM(inp);
-        Image result = filtr->Perform(image);  // !!!!!!!!
+        Image result = filtr->Perform(image);
 
         std::ostringstream out;
         WritePPM(out, result);
@@ -47,7 +47,7 @@ std::string ProcessRequest(const std::string& request) {
         return "0" + out.str();
     }
     catch (const std::exception& e) {
-        return std::string("1") + e.what(); // !!!!
+        return std::string("1") + e.what();
     }
 }
 
@@ -67,7 +67,7 @@ int main() {
 
     std::cout << "Сервер работает\n";
 
-    while (true) { // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    while (true) {
         sockpp::tcp_socket client = server.accept();
 
         if (!client) {
